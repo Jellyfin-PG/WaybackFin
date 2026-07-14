@@ -1,0 +1,1333 @@
+<div id="waybackFinConfigPage" data-role="page" class="page type-detail pluginConfigurationPage">
+
+  <style>
+    #waybackFinConfigPage {
+      font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.87);
+      background-color: #121212;
+      min-height: 100vh;
+    }
+
+    .wbf {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .wbf-header {
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 16px;
+    }
+
+    .wbf-header h1 {
+      font-size: 2.125rem;
+      font-weight: 400;
+      color: #ffffff;
+      margin: 0 0 6px 0;
+      letter-spacing: 0.00735em;
+    }
+
+    .wbf-header p {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin: 0;
+      letter-spacing: 0.01071em;
+    }
+
+    .wbf-card {
+      background-color: #1e1e1e;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05));
+      border-radius: 4px;
+      box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+        0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+        0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+      margin-bottom: 24px;
+      transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+      overflow: hidden;
+    }
+
+    .wbf-ch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .wbf-ch-text h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 0;
+      color: #ffffff;
+      letter-spacing: 0.0075em;
+    }
+
+    .wbf-ch-text p {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin: 4px 0 0;
+    }
+
+    .wbf-cb {
+      padding: 24px;
+    }
+
+    .wbf-spacer {
+      flex: 1;
+    }
+
+    .wbf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-sizing: border-box;
+      background-color: transparent;
+      outline: 0;
+      border: 0;
+      margin: 0;
+      border-radius: 4px;
+      padding: 6px 16px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      min-width: 64px;
+      font-weight: 500;
+      line-height: 1.75;
+      letter-spacing: 0.02857em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+        box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+        border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .wbf-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .wbf-btn-primary {
+      color: rgba(0, 0, 0, 0.87);
+      background-color: #90caf9;
+      box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+        0px 2px 2px 0px rgba(0, 0, 0, 0.14),
+        0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+    }
+
+    .wbf-btn-primary:hover {
+      background-color: #42a5f5;
+      box-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+        0px 4px 5px 0px rgba(0, 0, 0, 0.14),
+        0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+    }
+
+    .wbf-btn-outlined {
+      color: #90caf9;
+      border: 1px solid rgba(144, 202, 249, 0.5);
+    }
+
+    .wbf-btn-outlined:hover {
+      border: 1px solid #90caf9;
+      background-color: rgba(144, 202, 249, 0.08);
+    }
+
+    .wbf-btn-danger {
+      color: rgb(244, 143, 177);
+      border: 1px solid rgba(244, 143, 177, 0.4);
+    }
+
+    .wbf-btn-danger:hover {
+      background-color: rgba(244, 143, 177, 0.08);
+      border-color: rgb(244, 143, 177);
+    }
+
+    .wbf-btn-sm {
+      font-size: 0.8125rem;
+      padding: 4px 12px;
+      min-width: auto;
+      line-height: 1.6;
+    }
+
+    .wbf-field {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .wbf-field label {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.6);
+      background: #1e1e1e;
+      padding: 0 4px;
+      pointer-events: none;
+      transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      line-height: 1;
+    }
+
+    .wbf-field input,
+    .wbf-field select {
+      width: 100%;
+      background: #1e1e1e;
+      border: 1px solid rgba(255, 255, 255, 0.23);
+      border-radius: 4px;
+      color: rgba(255, 255, 255, 0.87);
+      font-family: inherit;
+      font-size: 0.875rem;
+      padding: 14px;
+      outline: none;
+      transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      appearance: none;
+      -webkit-appearance: none;
+      box-sizing: border-box;
+    }
+
+    .wbf-field input:hover,
+    .wbf-field select:hover {
+      border-color: rgba(255, 255, 255, 0.87);
+    }
+
+    .wbf-field input:focus,
+    .wbf-field select:focus {
+      border-color: #90caf9;
+      box-shadow: 0 0 0 2px rgba(144, 202, 249, 0.15);
+    }
+
+    .wbf-field input:focus~label,
+    .wbf-field input:not(:placeholder-shown)~label {
+      top: 0;
+      font-size: 0.75rem;
+      color: #90caf9;
+      transform: none;
+    }
+
+    .wbf-field input::placeholder {
+      color: transparent;
+    }
+
+    .wbf-field select option {
+      background-color: #242424;
+      color: rgba(255, 255, 255, 0.87);
+    }
+
+    .wbf-field select {
+      cursor: pointer;
+    }
+
+    .wbf-lbl-up {
+      top: 0 !important;
+      font-size: 0.75rem !important;
+      color: #90caf9 !important;
+      transform: none !important;
+    }
+
+    .wbf-has-icon {
+      position: relative;
+    }
+
+    .wbf-field-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .wbf-has-icon input,
+    .wbf-has-icon select {
+      padding-left: 44px !important;
+    }
+
+    .wbf-has-icon label {
+      left: 43px !important;
+    }
+
+    .wbf-arr {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+    }
+
+    .wbf-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .wbf-row .wbf-field {
+      flex: 1;
+      min-width: 200px;
+      margin-bottom: 0;
+    }
+
+    .wbf-row .wbf-field-sm {
+      flex: 0 0 200px;
+      min-width: 160px;
+      margin-bottom: 0;
+    }
+
+    .wbf-rg {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .wbf-rg span {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .wbf-rg label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.875rem;
+      user-select: none;
+    }
+
+    .wbf-rg input[type=radio] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      border-radius: 50%;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+    }
+
+    .wbf-rg input[type=radio]:checked {
+      border-color: #90caf9;
+    }
+
+    .wbf-rg input[type=radio]:checked::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #90caf9;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .wbf-rg input[type=radio]:checked+span {
+      color: rgba(255, 255, 255, 0.87);
+    }
+
+    .wbf-prog {
+      height: 4px;
+      background: rgba(144, 202, 249, 0.15);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .wbf-prog.active {
+      display: block;
+    }
+
+    .wbf-prog-bar {
+      height: 100%;
+      width: 30%;
+      background: linear-gradient(90deg, #1976d2, #90caf9);
+      border-radius: 2px;
+      animation: wbf-slide 1.4s ease-in-out infinite;
+    }
+
+    @keyframes wbf-slide {
+      0% {
+        transform: translateX(-100%)
+      }
+
+      100% {
+        transform: translateX(400%)
+      }
+    }
+
+    .wbf-snack {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      min-width: 320px;
+      max-width: 500px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01071em;
+      box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.2),
+        0px 6px 10px 0px rgba(0, 0, 0, 0.14),
+        0px 1px 18px 0px rgba(0, 0, 0, 0.12);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 225ms cubic-bezier(0.0, 0, 0.2, 1);
+      z-index: 9999;
+    }
+
+    .wbf-snack.show {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    .wbf-snack.success {
+      background-color: rgb(46, 125, 50);
+      color: #fff;
+    }
+
+    .wbf-snack.error {
+      background-color: rgb(211, 47, 47);
+      color: #fff;
+    }
+
+    .wbf-snack.info {
+      background-color: rgb(1, 67, 97);
+      color: rgb(225, 245, 254);
+    }
+
+    .wbf-snack-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .wbf-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      border-radius: 16px;
+      white-space: nowrap;
+      padding: 0 10px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      vertical-align: middle;
+      box-sizing: border-box;
+    }
+
+    .wbf-chip-d {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.87);
+    }
+
+    .wbf-chip-n {
+      background-color: rgba(46, 125, 50, 0.12);
+      color: rgb(165, 215, 167);
+      border: 1px solid rgba(46, 125, 50, 0.24);
+    }
+
+    .wbf-chip-m {
+      background-color: rgba(25, 118, 210, 0.12);
+      color: #90caf9;
+      border: 1px solid rgba(25, 118, 210, 0.24);
+    }
+
+    .wbf-grid {
+      background-color: #1e1e1e;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05));
+      border-radius: 4px;
+      box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+        0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+        0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .wbf-gtb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background-color: #242424;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wbf-gtb-title {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .wbf-gtb-acts {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .wbf-search {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      color: rgba(255, 255, 255, 0.87);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      padding: 5px 10px;
+      outline: none;
+      width: 180px;
+      transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .wbf-search:focus {
+      border-color: #90caf9;
+    }
+
+    .wbf-search::placeholder {
+      color: rgba(255, 255, 255, 0.38);
+    }
+
+    table.wbf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      display: table;
+    }
+
+    table.wbf-table thead tr {
+      background-color: #242424;
+    }
+
+    table.wbf-table thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08333em;
+      color: rgba(255, 255, 255, 0.6);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      white-space: nowrap;
+    }
+
+    table.wbf-table thead th.c-chk {
+      width: 40px;
+    }
+
+    table.wbf-table thead th.c-sz {
+      width: 80px;
+      text-align: right;
+    }
+
+    table.wbf-table thead th.c-sn {
+      width: 80px;
+    }
+
+    table.wbf-table thead th.c-fmt {
+      width: 90px;
+    }
+
+    table.wbf-table thead th.c-act {
+      width: 48px;
+    }
+
+    table.wbf-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    table.wbf-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    table.wbf-table tbody tr:hover td {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    table.wbf-table tbody tr.row-new {
+      border-left: 3px solid rgb(165, 215, 167);
+    }
+
+    table.wbf-table tbody tr.row-mapped {
+      opacity: 0.5;
+    }
+
+    table.wbf-table tbody td {
+      padding: 8px 16px;
+      vertical-align: middle;
+      color: rgba(255, 255, 255, 0.87);
+    }
+
+    table.wbf-table tbody td.c-sz {
+      text-align: right;
+      color: rgba(255, 255, 255, 0.6);
+      font-family: 'Roboto Mono', 'Courier New', monospace;
+      font-size: 0.75rem;
+    }
+
+    .wbf-chk {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+      transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .wbf-chk:checked {
+      background: #90caf9;
+      border-color: #90caf9;
+    }
+
+    .wbf-chk:checked::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 0px;
+      width: 5px;
+      height: 9px;
+      border: 2px solid rgba(0, 0, 0, 0.87);
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg);
+    }
+
+    .wbf-ren {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: rgba(255, 255, 255, 0.87);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      padding: 5px 8px;
+      width: 100%;
+      outline: none;
+      transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        background 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      box-sizing: border-box;
+    }
+
+    .wbf-ren:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #90caf9;
+    }
+
+    .wbf-sn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      color: rgba(255, 255, 255, 0.87);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      padding: 4px 6px;
+      width: 70px;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .wbf-sn option {
+      background-color: #242424;
+      color: rgba(255, 255, 255, 0.87);
+    }
+
+    .wbf-sn:focus {
+      border-color: #90caf9;
+    }
+
+    .wbf-rm {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .wbf-rm:hover {
+      background: rgba(244, 143, 177, 0.1);
+      color: rgb(244, 143, 177);
+    }
+
+    .wbf-cl {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wbf-ci {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .wbf-ci:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .wbf-ci-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .wbf-ci-name {
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wbf-ci-meta {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 2px;
+      font-family: 'Roboto Mono', 'Courier New', monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wbf-ci-acts {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .wbf-div {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 24px 0;
+    }
+
+    .wbf-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 16px;
+      color: rgba(255, 255, 255, 0.38);
+      gap: 12px;
+    }
+
+    .wbf-empty-text {
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    .wbf-hidden {
+      display: none !important;
+    }
+
+    .wbf-hint {
+      color: rgba(255, 255, 255, 0.38);
+      font-size: 0.8125rem;
+    }
+  </style>
+
+  <div class="content-primary wbf">
+
+    <!-- Header -->
+    <div class="wbf-header">
+      <h1>WaybackFin</h1>
+      <p>Archive.org interactive media curation for Jellyfin</p>
+    </div>
+
+    <!-- Discovery card -->
+    <div class="wbf-card">
+      <div class="wbf-ch">
+        <div class="wbf-ch-text">
+          <h2>Discover</h2>
+          <p>Paste an Archive.org collection URL to begin curation</p>
+        </div>
+      </div>
+      <div class="wbf-cb">
+        <div class="wbf-row">
+          <div class="wbf-field wbf-has-icon" style="flex:2">
+            <span class="wbf-field-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            </span>
+            <input type="url" id="wbf-url" placeholder=" " autocomplete="off" />
+            <label for="wbf-url">Archive.org URL</label>
+          </div>
+          <div class="wbf-field wbf-field-sm wbf-has-icon">
+            <span class="wbf-field-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </span>
+            <select id="wbf-lib">
+              <option value="">Loading&#x2026;</option>
+            </select>
+            <label for="wbf-lib" class="wbf-lbl-up">Library</label>
+            <span class="wbf-arr">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
+        </div>
+        <div class="wbf-rg">
+          <span>Content Type:</span>
+          <label><input type="radio" name="wbf-type" value="TV" checked /><span>TV Series</span></label>
+          <label><input type="radio" name="wbf-type" value="Movie" /><span>Movie</span></label>
+        </div>
+        <button class="wbf-btn wbf-btn-primary" id="wbf-btn-analyze" onclick="wbfAnalyze()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Analyze Archive
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="wbf-prog" id="wbf-prog">
+      <div class="wbf-prog-bar"></div>
+    </div>
+
+    <!-- Curation card -->
+    <div class="wbf-card wbf-hidden" id="wbf-curation">
+      <div class="wbf-ch">
+        <div class="wbf-ch-text">
+          <h2>Curate</h2>
+          <p id="wbf-sub">Select, rename, and structure files before committing</p>
+        </div>
+        <div class="wbf-spacer"></div>
+        <span class="wbf-chip wbf-chip-n" id="wbf-badge" style="display:none">0 New</span>
+      </div>
+      <div class="wbf-cb">
+        <div class="wbf-field">
+          <input type="text" id="wbf-folder" placeholder=" " autocomplete="off" />
+          <label for="wbf-folder">Collection Folder Name</label>
+        </div>
+        <div class="wbf-grid">
+          <div class="wbf-gtb">
+            <span class="wbf-gtb-title" id="wbf-count">0 files</span>
+            <div class="wbf-gtb-acts">
+              <input type="text" class="wbf-search" id="wbf-search" placeholder="Filter&#x2026;"
+                oninput="wbfFilter(this.value)" />
+              <button class="wbf-btn wbf-btn-outlined wbf-btn-sm" onclick="wbfSelAll(true)">Select All</button>
+              <button class="wbf-btn wbf-btn-outlined wbf-btn-sm" onclick="wbfSelAll(false)">Deselect</button>
+            </div>
+          </div>
+          <table class="wbf-table">
+            <thead>
+              <tr>
+                <th class="c-chk"><input type="checkbox" class="wbf-chk" id="wbf-all"
+                    onchange="wbfSelAll(this.checked)" /></th>
+                <th>Original Filename</th>
+                <th>Rename Output</th>
+                <th class="c-sn" id="wbf-sn-hdr">Season</th>
+                <th class="c-fmt">Format</th>
+                <th class="c-sz">Size</th>
+                <th class="c-act"></th>
+              </tr>
+            </thead>
+            <tbody id="wbf-tbody"></tbody>
+          </table>
+          <div class="wbf-empty wbf-hidden" id="wbf-empty-grid">
+            <div class="wbf-empty-text">No files match the current filter.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:20px;align-items:center;flex-wrap:wrap;">
+          <button class="wbf-btn wbf-btn-primary" id="wbf-btn-commit" onclick="wbfCommit()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            Commit Selections
+          </button>
+          <button class="wbf-btn wbf-btn-outlined" onclick="wbfCancel()">Cancel</button>
+          <span class="wbf-hint" id="wbf-hint"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wbf-div"></div>
+
+    <!-- Manage card -->
+    <div class="wbf-card">
+      <div class="wbf-ch">
+        <div class="wbf-ch-text">
+          <h2>Manage Collections</h2>
+          <p>View, reload, or purge curated collections</p>
+        </div>
+        <div class="wbf-spacer"></div>
+        <button class="wbf-btn wbf-btn-outlined wbf-btn-sm" onclick="wbfLoadCollections()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 4v6h-6"></path>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Refresh
+        </button>
+      </div>
+      <div class="wbf-cb">
+        <div class="wbf-cl" id="wbf-coll-list">
+          <div class="wbf-empty">
+            <div class="wbf-empty-text">No collections yet. Analyze an archive above to get started.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /wbf -->
+
+  <!-- Snackbar -->
+  <div class="wbf-snack" id="wbf-snack">
+    <span class="wbf-snack-icon" id="wbf-snack-icon">&#x2139;</span>
+    <span id="wbf-snack-msg"></span>
+  </div>
+
+  <script type="text/javascript">
+    (function () {
+      'use strict';
+
+      var _id = '';
+      var _files = [];
+      var _isTv = true;
+      var _timer = null;
+
+      document.addEventListener('viewshow', function (e) {
+        if (!e.target || e.target.id !== 'waybackFinConfigPage') return;
+        wbfLoadLibraries();
+        wbfLoadCollections();
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          wbfLoadLibraries();
+          wbfLoadCollections();
+        });
+      } else {
+        setTimeout(function () { wbfLoadLibraries(); wbfLoadCollections(); }, 0);
+      }
+
+      function authHdr() {
+        var tok = '';
+        try { tok = ApiClient.accessToken(); } catch (e) { }
+        return { 'Authorization': 'MediaBrowser Token="' + tok + '"' };
+      }
+      function jsonHdr() {
+        var h = authHdr();
+        h['Content-Type'] = 'application/json';
+        return h;
+      }
+
+      function wbfLoadLibraries() {
+        var sel = document.getElementById('wbf-lib');
+        if (!sel) return;
+        try {
+          ApiClient.getJSON(ApiClient.getUrl('Library/VirtualFolders')).then(function (resp) {
+            sel.innerHTML = '';
+            if (!resp || !resp.length) {
+              sel.innerHTML = '<option value="">No libraries found</option>';
+              return;
+            }
+            resp.forEach(function (folder) {
+              folder.Locations.forEach(function (loc) {
+                var o = document.createElement('option');
+                o.value = loc;
+                o.text = folder.Name + ' (' + loc + ')';
+                sel.appendChild(o);
+              });
+            });
+          }).catch(function () {
+            sel.innerHTML = '<option value="">Could not load libraries</option>';
+          });
+        } catch (e) {
+          sel.innerHTML = '<option value="">Could not load libraries</option>';
+        }
+      }
+
+      window.wbfAnalyze = function () {
+        var url = (document.getElementById('wbf-url').value || '').trim();
+        if (!url) { wbfToast('Please enter an Archive.org URL.', 'error'); return; }
+        wbfProg(true);
+        document.getElementById('wbf-btn-analyze').disabled = true;
+        document.getElementById('wbf-curation').classList.add('wbf-hidden');
+
+        fetch('/WaybackFin/Discovery/Analyze?archiveUrl=' + encodeURIComponent(url), { headers: authHdr() })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.d.Message || 'Discovery failed.');
+            var data = res.d;
+            _id = data.Identifier;
+            _files = data.Files;
+            _isTv = document.querySelector('[name=wbf-type]:checked').value !== 'Movie';
+            wbfRender(data);
+            document.getElementById('wbf-curation').classList.remove('wbf-hidden');
+            document.getElementById('wbf-curation').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            wbfToast('Found ' + data.Files.length + ' video file(s). ' + data.NewFileCount + ' new.', 'info');
+          })
+          .catch(function (e) { wbfToast(e.message, 'error'); })
+          .finally(function () {
+            wbfProg(false);
+            document.getElementById('wbf-btn-analyze').disabled = false;
+          });
+      };
+
+      function wbfRender(data) {
+        var el = document.getElementById('wbf-sub');
+        if (el) el.textContent = 'Identifier: ' + data.Identifier + '  \u00B7  ' + data.Files.length + ' video file(s)';
+
+        var badge = document.getElementById('wbf-badge');
+        if (badge) {
+          badge.textContent = data.NewFileCount + ' New';
+          badge.style.display = data.NewFileCount > 0 ? '' : 'none';
+        }
+
+        var folderEl = document.getElementById('wbf-folder');
+        if (folderEl && !folderEl.value) {
+          folderEl.value = wbfTitle(data.Identifier.replace(/-/g, ' '));
+        }
+
+        var snHdr = document.getElementById('wbf-sn-hdr');
+        if (snHdr) snHdr.style.display = _isTv ? '' : 'none';
+
+        var tbody = document.getElementById('wbf-tbody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        data.Files.forEach(function (f, idx) {
+          var tr = document.createElement('tr');
+          tr.dataset.idx = idx;
+          tr.dataset.src = f.SourceFileName.toLowerCase();
+          if (!f.AlreadyMapped && data.ExistingCollection) tr.classList.add('row-new');
+          if (f.AlreadyMapped) tr.classList.add('row-mapped');
+
+          var tdChk = document.createElement('td');
+          tdChk.className = 'c-chk';
+          var chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.className = 'wbf-chk row-chk';
+          chk.dataset.idx = idx;
+          chk.checked = !f.AlreadyMapped;
+          chk.addEventListener('change', wbfUpdCount);
+          tdChk.appendChild(chk);
+
+          var tdSrc = document.createElement('td');
+          var wrap = document.createElement('div');
+          wrap.style.cssText = 'display:flex;align-items:center;gap:6px;min-width:0;';
+          var nameSpan = document.createElement('span');
+          nameSpan.title = f.SourceFileName;
+          nameSpan.textContent = f.SourceFileName;
+          nameSpan.style.cssText = 'font-size:0.75rem;color:rgba(255,255,255,0.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;';
+          wrap.appendChild(nameSpan);
+          if (f.AlreadyMapped) {
+            var c = document.createElement('span');
+            c.className = 'wbf-chip wbf-chip-m';
+            c.textContent = 'Mapped';
+            wrap.appendChild(c);
+          } else if (data.ExistingCollection) {
+            var c2 = document.createElement('span');
+            c2.className = 'wbf-chip wbf-chip-n';
+            c2.textContent = 'New';
+            wrap.appendChild(c2);
+          }
+          tdSrc.appendChild(wrap);
+
+          var tdRen = document.createElement('td');
+          var ren = document.createElement('input');
+          ren.type = 'text';
+          ren.className = 'wbf-ren';
+          ren.value = f.SuggestedName;
+          ren.placeholder = 'Custom name\u2026';
+          ren.dataset.idx = idx;
+          tdRen.appendChild(ren);
+
+          var tdSn = document.createElement('td');
+          tdSn.className = 'c-sn';
+          tdSn.style.display = _isTv ? '' : 'none';
+          var sn = document.createElement('select');
+          sn.className = 'wbf-sn';
+          sn.dataset.idx = idx;
+          for (var s = 1; s <= 20; s++) {
+            var opt = document.createElement('option');
+            opt.value = s;
+            opt.textContent = 'S' + (s < 10 ? '0' + s : '' + s);
+            if (s === 1) opt.selected = true;
+            sn.appendChild(opt);
+          }
+          tdSn.appendChild(sn);
+
+          var tdFmt = document.createElement('td');
+          tdFmt.className = 'c-fmt';
+          var fmtChip = document.createElement('span');
+          fmtChip.className = 'wbf-chip wbf-chip-d';
+          fmtChip.textContent = f.Format;
+          tdFmt.appendChild(fmtChip);
+
+          var tdSz = document.createElement('td');
+          tdSz.className = 'c-sz';
+          tdSz.textContent = wbfBytes(f.Size);
+          var tdAct = document.createElement('td');
+          tdAct.className = 'c-act';
+          var rmBtn = document.createElement('button');
+          rmBtn.className = 'wbf-rm';
+          rmBtn.title = 'Exclude row';
+          rmBtn.textContent = '\u2715';
+          rmBtn.addEventListener('click', function () { tr.remove(); wbfUpdCount(); });
+          tdAct.appendChild(rmBtn);
+
+          tr.appendChild(tdChk);
+          tr.appendChild(tdSrc);
+          tr.appendChild(tdRen);
+          tr.appendChild(tdSn);
+          tr.appendChild(tdFmt);
+          tr.appendChild(tdSz);
+          tr.appendChild(tdAct);
+          tbody.appendChild(tr);
+        });
+
+        wbfUpdCount();
+      }
+
+      window.wbfFilter = function (q) {
+        var rows = document.querySelectorAll('#wbf-tbody tr');
+        var lower = q.toLowerCase();
+        var vis = 0;
+        rows.forEach(function (tr) {
+          var ren = tr.querySelector('.wbf-ren');
+          var match = !lower
+            || tr.dataset.src.indexOf(lower) !== -1
+            || (ren && ren.value.toLowerCase().indexOf(lower) !== -1);
+          tr.style.display = match ? '' : 'none';
+          if (match) vis++;
+        });
+        var eg = document.getElementById('wbf-empty-grid');
+        if (eg) eg.classList.toggle('wbf-hidden', vis > 0);
+      };
+
+      window.wbfSelAll = function (state) {
+        document.querySelectorAll('.row-chk').forEach(function (c) { c.checked = state; });
+        var all = document.getElementById('wbf-all');
+        if (all) all.checked = state;
+        wbfUpdCount();
+      };
+
+      function wbfUpdCount() {
+        var total = document.querySelectorAll('.row-chk').length;
+        var checked = document.querySelectorAll('.row-chk:checked').length;
+        var cnt = document.getElementById('wbf-count');
+        if (cnt) cnt.textContent = total + ' files \u00B7 ' + checked + ' selected';
+        var hint = document.getElementById('wbf-hint');
+        if (hint) hint.textContent = checked === 0 ? 'Select at least one file to commit.' : '';
+        var btn = document.getElementById('wbf-btn-commit');
+        if (btn) btn.disabled = checked === 0;
+      }
+
+      window.wbfCancel = function () {
+        var el = document.getElementById('wbf-curation');
+        if (el) el.classList.add('wbf-hidden');
+        _files = [];
+        _id = '';
+      };
+
+      window.wbfCommit = function () {
+        var folder = (document.getElementById('wbf-folder').value || '').trim();
+        var library = (document.getElementById('wbf-lib').value || '').trim();
+        var type = document.querySelector('[name=wbf-type]:checked').value;
+
+        if (!folder) { wbfToast('Enter a collection folder name.', 'error'); return; }
+        if (!library) { wbfToast('Select a library.', 'error'); return; }
+
+        var rows = document.querySelectorAll('#wbf-tbody tr');
+        var selected = [];
+        rows.forEach(function (tr) {
+          if (tr.style.display === 'none') return;
+          var chk = tr.querySelector('.row-chk');
+          if (!chk || !chk.checked) return;
+          var idx = parseInt(tr.dataset.idx, 10);
+          var file = _files[idx];
+          if (!file) return;
+          var ren = tr.querySelector('.wbf-ren');
+          var snEl = tr.querySelector('.wbf-sn');
+          var name = ren ? ren.value.trim() : '';
+          var sn = snEl ? parseInt(snEl.value, 10) : 1;
+          if (!name) return;
+          selected.push({ SourceFileName: file.SourceFileName, CustomName: name, RemoteUrl: file.RemoteUrl, SeasonNumber: sn });
+        });
+
+        if (!selected.length) { wbfToast('No valid files selected.', 'error'); return; }
+
+        wbfProg(true);
+        document.getElementById('wbf-btn-commit').disabled = true;
+
+        fetch('/WaybackFin/Commit/Process', {
+          method: 'POST',
+          headers: jsonHdr(),
+          body: JSON.stringify({ ArchiveIdentifier: _id, TargetLibraryPath: library, CollectionFolderName: folder, ContentType: type, SelectedFiles: selected })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.d.Message || 'Commit failed.');
+            wbfToast(res.d.FilesCreated + ' file(s) committed. Library scan queued.', 'success');
+            wbfCancel();
+            wbfLoadCollections();
+          })
+          .catch(function (e) { wbfToast(e.message, 'error'); })
+          .finally(function () {
+            wbfProg(false);
+            var btn = document.getElementById('wbf-btn-commit');
+            if (btn) btn.disabled = false;
+          });
+      };
+
+      window.wbfLoadCollections = function () {
+        fetch('/WaybackFin/Manage/Collections', { headers: authHdr() })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { wbfRenderColls(d); })
+          .catch(function (e) { console.warn('[WaybackFin] Collections load error:', e); });
+      };
+
+      function wbfRenderColls(cols) {
+        var list = document.getElementById('wbf-coll-list');
+        if (!list) return;
+        list.innerHTML = '';
+        if (!cols || !cols.length) {
+          list.innerHTML =
+            '<div class="wbf-empty">' +
+            '<div class="wbf-empty-text">No collections yet. Analyze an archive above to get started.</div>' +
+            '</div>';
+          return;
+        }
+        cols.forEach(function (c) {
+          var item = document.createElement('div');
+          item.className = 'wbf-ci';
+
+          var info = document.createElement('div');
+          info.className = 'wbf-ci-info';
+          var name = document.createElement('div');
+          name.className = 'wbf-ci-name';
+          name.textContent = c.CollectionFolderName;
+          var meta = document.createElement('div');
+          meta.className = 'wbf-ci-meta';
+          meta.textContent = c.ContentType + '  \u00B7  ' + c.ArchiveIdentifier + '  \u00B7  ' + c.TargetLibraryPath;
+          info.appendChild(name);
+          info.appendChild(meta);
+
+          var acts = document.createElement('div');
+          acts.className = 'wbf-ci-acts';
+
+          var reloadBtn = document.createElement('button');
+          reloadBtn.className = 'wbf-btn wbf-btn-outlined wbf-btn-sm';
+          reloadBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px; display:inline-block; vertical-align:middle;"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>Reload';
+          reloadBtn.addEventListener('click', function () { wbfReload(c.ArchiveIdentifier); });
+
+          var purgeBtn = document.createElement('button');
+          purgeBtn.className = 'wbf-btn wbf-btn-danger wbf-btn-sm';
+          purgeBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px; display:inline-block; vertical-align:middle;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Purge';
+          purgeBtn.addEventListener('click', function () { wbfPurge(c.ArchiveIdentifier, c.CollectionFolderName); });
+
+          acts.appendChild(reloadBtn);
+          acts.appendChild(purgeBtn);
+          item.appendChild(info);
+          item.appendChild(acts);
+          list.appendChild(item);
+        });
+      }
+
+      window.wbfReload = function (id) {
+        var urlEl = document.getElementById('wbf-url');
+        if (urlEl) urlEl.value = 'https://archive.org/details/' + id;
+        wbfAnalyze();
+      };
+
+      window.wbfPurge = function (id, folder) {
+        if (!confirm('Permanently delete all .strm files and database records for "' + folder + '"?\n\nThis cannot be undone.')) return;
+        wbfProg(true);
+        fetch('/WaybackFin/Manage/Collection?identifier=' + encodeURIComponent(id), { method: 'DELETE', headers: authHdr() })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.d.Message || 'Purge failed.');
+            wbfToast('Collection "' + folder + '" purged.', 'success');
+            wbfLoadCollections();
+          })
+          .catch(function (e) { wbfToast(e.message, 'error'); })
+          .finally(function () { wbfProg(false); });
+      };
+
+      window.wbfToast = function (msg, type) {
+        type = type || 'info';
+        var el = document.getElementById('wbf-snack');
+        var icon = document.getElementById('wbf-snack-icon');
+        var msgEl = document.getElementById('wbf-snack-msg');
+        if (!el) return;
+        var icons = { success: '\u2713', error: '\u2717', info: '\u2139' };
+        if (icon) icon.textContent = icons[type] || '\u2139';
+        if (msgEl) msgEl.textContent = msg;
+        el.className = 'wbf-snack ' + type + ' show';
+        clearTimeout(_timer);
+        _timer = setTimeout(function () { el.classList.remove('show'); }, 4500);
+      };
+
+      function wbfProg(on) {
+        var el = document.getElementById('wbf-prog');
+        if (el) el.classList.toggle('active', on);
+      }
+
+      function wbfBytes(b) {
+        if (!b) return '\u2014';
+        var u = ['B', 'KB', 'MB', 'GB'], i = 0, v = b;
+        while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+        return v.toFixed(1) + ' ' + u[i];
+      }
+      function wbfTitle(s) {
+        return s.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      }
+
+    }());
+  </script>
+
+</div>

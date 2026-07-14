@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>WaybackFin</AssemblyName>
+    <RootNamespace>WaybackFin</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Configurations>Debug;Release</Configurations>
+    <Version>1.0.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Authors>Jellyfin-PG</Authors>
+    <RepositoryUrl>https://github.com/Jellyfin-PG/WaybackFin</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Description>Curation tool and plugin for accessing content from archive.org</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Jellyfin.Controller" Version="10.9.*" />
+    <PackageReference Include="Jellyfin.Model" Version="10.9.*" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Configuration\configurationpage.html">
+      <LogicalName>WaybackFin.Configuration.configurationpage.html</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>
