@@ -34,6 +34,13 @@ public class SelectedFileMap
     /// <summary>Administrator-defined display name (without extension).</summary>
     public string CustomName { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Parent folder name for the movie (e.g. "The Matrix (1999)").
+    /// For movies, the .strm file is placed at {libraryPath}/{FolderName}/{CustomName}.strm.
+    /// When empty, defaults to CustomName.
+    /// </summary>
+    public string FolderName { get; set; } = string.Empty;
+
     /// <summary>Direct download URL to be written into the .strm file.</summary>
     public string RemoteUrl { get; set; } = string.Empty;
 

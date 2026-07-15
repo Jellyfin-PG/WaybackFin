@@ -38,15 +38,20 @@ public class FileManagementService
 
     /// <summary>
     /// Builds the absolute .strm path for a Movie.
-    /// Format: {libraryPath}/{collectionFolder}/{customName}.strm
+    /// Format: {libraryPath}/{folderName}/{customName}.strm
+    /// Movies live directly in the library root, each in their own folder.
     /// </summary>
-    public string BuildMovieStrmPath(string libraryPath, string collectionFolder, string customName)
+    /// <param name="libraryPath">Absolute path to the Jellyfin library root.</param>
+    /// <param name="folderName">The parent folder name (e.g. "The Matrix (1999)").</param>
+    /// <param name="customName">The .strm filename (without extension).</param>
+    public string BuildMovieStrmPath(string libraryPath, string folderName, string customName)
     {
-        var safe = SanitizeFileName(customName);
+        var safeFolder = SanitizeFileName(folderName);
+        var safeFile = SanitizeFileName(customName);
         return Path.Combine(
             libraryPath,
-            SanitizeFolderName(collectionFolder),
-            $"{safe}.strm");
+            safeFolder,
+            $"{safeFile}.strm");
     }
 
     /// <summary>
