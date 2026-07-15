@@ -459,8 +459,30 @@
       box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
         0px 1px 1px 0px rgba(0, 0, 0, 0.14),
         0px 1px 3px 0px rgba(0, 0, 0, 0.12);
-      overflow: hidden;
       margin-top: 16px;
+    }
+
+    .wbf-tbl-wrap {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .wbf-tbl-wrap::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .wbf-tbl-wrap::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+    }
+
+    .wbf-tbl-wrap::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+
+    .wbf-tbl-wrap::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.35);
     }
 
     .wbf-gtb {
@@ -844,7 +866,7 @@
         <span class="wbf-chip wbf-chip-n" id="wbf-badge" style="display:none">0 New</span>
       </div>
       <div class="wbf-cb">
-        <div class="wbf-field">
+        <div class="wbf-field" id="wbf-folder-group">
           <input type="text" id="wbf-folder" placeholder=" " autocomplete="off" />
           <label for="wbf-folder">Collection Folder Name</label>
         </div>
@@ -858,21 +880,24 @@
               <button class="wbf-btn wbf-btn-outlined wbf-btn-sm" onclick="wbfSelAll(false)">Deselect</button>
             </div>
           </div>
+          <div class="wbf-tbl-wrap">
           <table class="wbf-table">
             <thead>
               <tr>
                 <th class="c-chk"><input type="checkbox" class="wbf-chk" id="wbf-all"
                     onchange="wbfSelAll(this.checked)" /></th>
                 <th>Original Filename</th>
+                <th class="c-fn" id="wbf-fn-hdr">Folder Name</th>
                 <th>Rename Output</th>
                 <th class="c-sn" id="wbf-sn-hdr">Season</th>
                 <th class="c-fmt">Format</th>
-                <th class="c-sz">Size</th>
+                <th class="c-fsz">Size</th>
                 <th class="c-act"></th>
               </tr>
             </thead>
             <tbody id="wbf-tbody"></tbody>
           </table>
+          </div>
           <div class="wbf-empty wbf-hidden" id="wbf-empty-grid">
             <div class="wbf-empty-text">No files match the current filter.</div>
           </div>
@@ -1035,6 +1060,12 @@
         var snHdr = document.getElementById('wbf-sn-hdr');
         if (snHdr) snHdr.style.display = _isTv ? '' : 'none';
 
+        var fnHdr = document.getElementById('wbf-fn-hdr');
+        if (fnHdr) fnHdr.style.display = _isTv ? 'none' : '';
+
+        var folderGroup = document.getElementById('wbf-folder-group');
+        if (folderGroup) folderGroup.style.display = _isTv ? '' : 'none';
+
         var tbody = document.getElementById('wbf-tbody');
         if (!tbody) return;
         tbody.innerHTML = '';
@@ -1076,6 +1107,17 @@
             wrap.appendChild(c2);
           }
           tdSrc.appendChild(wrap);
+
+          var tdFn = document.createElement('td');
+          tdFn.className = 'c-fn';
+          tdFn.style.display = _isTv ? 'none' : '';
+          var fnInput = document.createElement('input');
+          fnInput.type = 'text';
+          fnInput.className = 'wbf-ren wbf-fn';
+          fnInput.value = f.SuggestedName;
+          fnInput.placeholder = 'Folder name\u2026';
+          fnInput.dataset.idx = idx;
+          tdFn.appendChild(fnInput);
 
           var tdRen = document.createElement('td');
           var ren = document.createElement('input');
@@ -1122,6 +1164,7 @@
 
           tr.appendChild(tdChk);
           tr.appendChild(tdSrc);
+          tr.appendChild(tdFn);
           tr.appendChild(tdRen);
           tr.appendChild(tdSn);
           tr.appendChild(tdFmt);
@@ -1179,7 +1222,7 @@
         var library = (document.getElementById('wbf-lib').value || '').trim();
         var type = document.querySelector('[name=wbf-type]:checked').value;
 
-        if (!folder) { wbfToast('Enter a collection folder name.', 'error'); return; }
+        if (_isTv && !folder) { wbfToast('Enter a collection folder name.', 'error'); return; }
         if (!library) { wbfToast('Select a library.', 'error'); return; }
 
         var rows = document.querySelectorAll('#wbf-tbody tr');
@@ -1191,12 +1234,14 @@
           var idx = parseInt(tr.dataset.idx, 10);
           var file = _files[idx];
           if (!file) return;
+          var fnEl = tr.querySelector('.wbf-fn');
           var ren = tr.querySelector('.wbf-ren');
           var snEl = tr.querySelector('.wbf-sn');
+          var folderName = fnEl ? fnEl.value.trim() : '';
           var name = ren ? ren.value.trim() : '';
           var sn = snEl ? parseInt(snEl.value, 10) : 1;
           if (!name) return;
-          selected.push({ SourceFileName: file.SourceFileName, CustomName: name, RemoteUrl: file.RemoteUrl, SeasonNumber: sn });
+          selected.push({ SourceFileName: file.SourceFileName, CustomName: name, FolderName: folderName, RemoteUrl: file.RemoteUrl, SeasonNumber: sn });
         });
 
         if (!selected.length) { wbfToast('No valid files selected.', 'error'); return; }

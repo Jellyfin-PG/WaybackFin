@@ -77,7 +77,10 @@ public class CommitController : ControllerBase
                 }
 
                 string strmPath = payload.ContentType.Equals("Movie", StringComparison.OrdinalIgnoreCase)
-                    ? _fileService.BuildMovieStrmPath(payload.TargetLibraryPath, payload.CollectionFolderName, file.CustomName)
+                    ? _fileService.BuildMovieStrmPath(
+                        payload.TargetLibraryPath,
+                        string.IsNullOrWhiteSpace(file.FolderName) ? file.CustomName : file.FolderName,
+                        file.CustomName)
                     : _fileService.BuildTvStrmPath(payload.TargetLibraryPath, payload.CollectionFolderName, file.SeasonNumber, file.CustomName);
 
                 await _fileService.WriteStrmAsync(strmPath, file.RemoteUrl);
@@ -92,8 +95,10 @@ public class CommitController : ControllerBase
                 created++;
             }
 
-            var collectionDir = System.IO.Path.Combine(payload.TargetLibraryPath, payload.CollectionFolderName);
-            _libraryService.QueueRefresh(collectionDir);
+            var refreshDir = payload.ContentType.Equals("Movie", StringComparison.OrdinalIgnoreCase)
+                ? payload.TargetLibraryPath
+                : System.IO.Path.Combine(payload.TargetLibraryPath, payload.CollectionFolderName);
+            _libraryService.QueueRefresh(refreshDir);
 
             _logger.LogInformation("[WaybackFin] Commit complete: {Created} created, {Skipped} skipped.", created, skipped);
 

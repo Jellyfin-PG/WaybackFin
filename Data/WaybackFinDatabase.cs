@@ -214,10 +214,13 @@ public static class WaybackFinDatabase
     /// <summary>
     /// Deletes all database records for a collection and removes all associated
     /// .strm files and directories from disk.
+    /// For TV: removes the entire collection folder (e.g. "My Series/Season 01/*.strm").
+    /// For Movies: removes each movie's individual parent folder (e.g. "Movie Name/Movie Name.strm").
     /// </summary>
     public static void PurgeCollection(string archiveIdentifier)
     {
         var files = GetFilesForCollection(archiveIdentifier);
+        var collection = GetCollection(archiveIdentifier);
 
         foreach (var file in files)
         {
@@ -225,10 +228,21 @@ public static class WaybackFinDatabase
             {
                 File.Delete(file.DestinationPath);
             }
+
+            if (collection is not null &&
+                collection.ContentType.Equals("Movie", StringComparison.OrdinalIgnoreCase))
+            {
+                var movieDir = Path.GetDirectoryName(file.DestinationPath);
+                if (!string.IsNullOrEmpty(movieDir) && Directory.Exists(movieDir))
+                {
+                    try { Directory.Delete(movieDir, recursive: true); }
+                    catch { }
+                }
+            }
         }
 
-        var collection = GetCollection(archiveIdentifier);
-        if (collection is not null)
+        if (collection is not null &&
+            !collection.ContentType.Equals("Movie", StringComparison.OrdinalIgnoreCase))
         {
             var collectionDir = Path.Combine(collection.TargetLibraryPath, collection.CollectionFolderName);
             if (Directory.Exists(collectionDir))
